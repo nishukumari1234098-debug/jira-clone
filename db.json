@@ -1,0 +1,81 @@
+{
+  "tickets": [
+    {
+      "id": "JIRA-102",
+      "title": "Optimize Ticket List Virtualization",
+      "description": "Render 100+ tickets without dropping frames using React.memo and dynamic windowing.",
+      "status": "todo",
+      "priority": "high",
+      "tags": [
+        "Performance",
+        "React"
+      ],
+      "assignee": {
+        "name": "Priya Verma",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+      }
+    },
+    {
+      "id": "JIRA-103",
+      "title": "Optimistic UI Update Engine",
+      "description": "Sync React Query onMutate handler with JSON Server API for instant feedback.",
+      "status": "done",
+      "priority": "medium",
+      "tags": [
+        "TanStack",
+        "API"
+      ],
+      "assignee": {
+        "name": "Rohan Mehta",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100"
+      }
+    },
+    {
+      "id": "JIRA-104",
+      "title": "Stripe Webhook Payment Listener",
+      "description": "Verify webhook signature and update user subscription tier in database.",
+      "status": "done",
+      "priority": "low",
+      "tags": [
+        "Backend",
+        "Payments"
+      ],
+      "assignee": {
+        "name": "Aarav Sharma",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100"
+      }
+    },
+    {
+      "id": "JIRA-789",
+      "title": "Implemnt WebHook Handler",
+      "description": "ctsgdvn dswinds dwukds ieuehfnd unIH QUHHJ uuhuus sxzmdwo jwphss spius dsuids ",
+      "status": "in_progress",
+      "priority": "high",
+      "tags": [
+        "Auth",
+        "Security",
+        "Fronted"
+      ],
+      "assignee": {
+        "name": "Aarav Sharma",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100"
+      }
+    },
+    {
+      "id": "JIRA-634",
+      "title": "sdfg zxcvb dfgv frctty cgytvcty cfvuyfyu dctuyc yfvuj cyhuc yhfv nh ",
+      "description": "xyudtfcuy gtfcynh ccuyc hgxgtc htxyc uycdyuv yfccyfvjv fyifuy guvf dcyitgyuhn vfnjuicuhvhy cyu",
+      "status": "todo",
+      "priority": "medium",
+      "tags": [
+        "Auth",
+        "Security",
+        "Fronted"
+      ],
+      "assignee": {
+        "name": "Priya Verma",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+      }
+    }
+  ]
+}
