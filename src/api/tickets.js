@@ -1,4 +1,4 @@
-const BASE_URL = 'http://localhost:5000/tickets';
+const BASE_URL = 'http://localhost:3000/tickets';
 
 export const getTickets = async () => {
   const response = await fetch(BASE_URL);
