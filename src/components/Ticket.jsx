@@ -1,29 +1,59 @@
-import React from 'react';
-import '../styles/ticket.css';
+import React, { memo } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useUpdateTicketStatus } from '../hooks/useUpdateTicketStatus';
+import '../styles/ticket.css';
 
-export const Ticket = ({ ticket, onDelete }) => {
+const TicketComponent = ({ ticket }) => {
+  const queryClient = useQueryClient();
   const { mutate: changeStatus } = useUpdateTicketStatus();
+
+  // Instant Delete Mutation (No Refresh Needed)
+  const deleteMutation = useMutation({
+    mutationFn: async (ticketId) => {
+      const response = await fetch(
+        `http://localhost:5000/tickets/${ticketId}`,
+        { method: 'DELETE' }
+      );
+      if (!response.ok) throw new Error('Failed to delete ticket');
+      return response.json();
+    },
+    onMutate: async (ticketId) => {
+      await queryClient.cancelQueries({ queryKey: ['tickets'] });
+      const previousTickets = queryClient.getQueryData(['tickets']);
+
+      // UI se instantly remove kar do
+      queryClient.setQueryData(['tickets'], (oldTickets = []) =>
+        oldTickets.filter((t) => String(t.id) !== String(ticketId))
+      );
+
+      return { previousTickets };
+    },
+    onError: (err, variables, context) => {
+      if (context?.previousTickets) {
+        queryClient.setQueryData(['tickets'], context.previousTickets);
+      }
+      alert('Failed to delete ticket.');
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['tickets'] });
+    },
+  });
 
   const handleStatusChange = (e) => {
     const newStatus = e.target.value;
-    // Trigger optimistic mutation
+    // Status update trigger karein
     changeStatus({ ticketId: ticket.id, newStatus });
   };
 
-  const handleDelete = async (e) => {
+  const handleDelete = (e) => {
     e.stopPropagation();
     if (confirm(`Are you sure you want to delete ${ticket.id}?`)) {
-      try {
-        await fetch(`http://localhost:5000/tickets/${ticket.id}`, {
-          method: 'DELETE',
-        });
-        if (onDelete) onDelete(ticket.id);
-      } catch (err) {
-        console.error('Failed to delete ticket:', err);
-      }
+      deleteMutation.mutate(ticket.id);
     }
   };
+
+  // Safe value matching for dropdown option selected state
+  const currentStatus = String(ticket.status || '').toLowerCase().replace(/[-]/g, '_');
 
   return (
     <div className="ticket-card">
@@ -33,7 +63,16 @@ export const Ticket = ({ ticket, onDelete }) => {
           <span className={`priority-badge priority-${ticket.priority}`}>
             {ticket.priority}
           </span>
-          <button className="btn-delete-icon" onClick={handleDelete} title="Delete Ticket">
+          <button
+            className="btn-delete-icon"
+            onClick={handleDelete}
+            title="Delete Ticket"
+            style={{
+              background: 'transparent',
+              border: 'none',
+              cursor: 'pointer',
+            }}
+          >
             🗑️
           </button>
         </div>
@@ -44,23 +83,28 @@ export const Ticket = ({ ticket, onDelete }) => {
 
       <div className="ticket-tags">
         {ticket.tags?.map((tag, idx) => (
-          <span key={idx} className="tag-pill">#{tag}</span>
+          <span key={idx} className="tag-pill">
+            #{tag}
+          </span>
         ))}
       </div>
 
       <div className="ticket-footer">
         <div className="ticket-assignee">
           <img
-            src={ticket.assignee?.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100"}
+            src={
+              ticket.assignee?.avatar ||
+              'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'
+            }
             alt={ticket.assignee?.name}
             className="assignee-avatar"
           />
           <span className="assignee-name">{ticket.assignee?.name}</span>
         </div>
 
-        {/* Optimistic Status Control */}
+        {/* Optimistic Status Dropdown */}
         <select
-          value={ticket.status}
+          value={currentStatus}
           onChange={handleStatusChange}
           className="status-selector"
         >
@@ -73,4 +117,6 @@ export const Ticket = ({ ticket, onDelete }) => {
   );
 };
 
+// Memoized Export for Day 6 Performance
+export const Ticket = memo(TicketComponent);
 export default Ticket;

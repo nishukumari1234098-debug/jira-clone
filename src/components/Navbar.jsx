@@ -3,7 +3,7 @@ import '../styles/navbar.css';
 import { TicketModal } from './TicketModal';
 import { TicketForm } from './TicketForm';
 
-export const Navbar = () => {
+export const Navbar = ({ searchQuery, setSearchQuery, activeTab, setActiveTab }) => {
   const modalRef = useRef(null);
 
   const handleOpenModal = () => {
@@ -25,14 +25,37 @@ export const Navbar = () => {
           <span className="brand-badge">OBSIDIAN v2</span>
         </div>
 
+        {/* Dynamic Tabs */}
         <ul className="nav-menu">
-          <li className="nav-item active">Active Sprint</li>
-          <li className="nav-item">Product Backlog</li>
-          <li className="nav-item">Velocity Matrix</li>
+          <li
+            className={`nav-item ${activeTab === 'active' ? 'active' : ''}`}
+            onClick={() => setActiveTab('active')}
+          >
+            Active Sprint
+          </li>
+          <li
+            className={`nav-item ${activeTab === 'backlog' ? 'active' : ''}`}
+            onClick={() => setActiveTab('backlog')}
+          >
+            Product Backlog
+          </li>
+          <li
+            className={`nav-item ${activeTab === 'velocity' ? 'active' : ''}`}
+            onClick={() => setActiveTab('velocity')}
+          >
+            Velocity Matrix
+          </li>
         </ul>
 
+        {/* Live Search Input */}
         <div className="nav-actions">
-          <input type="text" placeholder="Search issues..." className="search-box" />
+          <input
+            type="text"
+            placeholder="Search issues..."
+            className="search-box"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
           <button className="btn-create" onClick={handleOpenModal}>
             + Create Issue
           </button>
