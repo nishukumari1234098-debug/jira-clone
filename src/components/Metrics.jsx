@@ -6,10 +6,10 @@ export const Metrics = ({ total, todo, inProgress, completed }) => {
     <div className="metrics-container">
       <div className="metric-card">
         <div>
-          <p className="metric-title">Sprint Backlog</p>
+          <p className="metric-title">Total Issues</p>
           <h3 className="metric-number">{total}</h3>
         </div>
-        <div className="metric-icon-box" style={{ background: 'rgba(139, 92, 246, 0.15)', color: '#c084fc' }}>⚡</div>
+        <div className="metric-icon-box" style={{ background: '#e0e7ff', color: '#6366f1' }}>📋</div>
       </div>
 
       <div className="metric-card">
@@ -17,7 +17,7 @@ export const Metrics = ({ total, todo, inProgress, completed }) => {
           <p className="metric-title">To Do</p>
           <h3 className="metric-number">{todo}</h3>
         </div>
-        <div className="metric-icon-box" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24' }}>⏳</div>
+        <div className="metric-icon-box" style={{ background: '#fef3c7', color: '#d97706' }}>🕒</div>
       </div>
 
       <div className="metric-card">
@@ -25,7 +25,7 @@ export const Metrics = ({ total, todo, inProgress, completed }) => {
           <p className="metric-title">In Progress</p>
           <h3 className="metric-number">{inProgress}</h3>
         </div>
-        <div className="metric-icon-box" style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8' }}>🚀</div>
+        <div className="metric-icon-box" style={{ background: '#e0f2fe', color: '#0284c7' }}>⚡</div>
       </div>
 
       <div className="metric-card">
@@ -33,7 +33,7 @@ export const Metrics = ({ total, todo, inProgress, completed }) => {
           <p className="metric-title">Completed</p>
           <h3 className="metric-number">{completed}</h3>
         </div>
-        <div className="metric-icon-box" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#34d399' }}>🔥</div>
+        <div className="metric-icon-box" style={{ background: '#dcfce7', color: '#16a34a' }}>✅</div>
       </div>
     </div>
   );
