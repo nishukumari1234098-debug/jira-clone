@@ -1,9 +1,3 @@
-<<<<<<< HEAD
-import React from 'react';
-import '../styles/ticket.css';
-
-export const Ticket = ({ ticket }) => {
-=======
 import React, { memo } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useUpdateTicketStatus } from '../hooks/useUpdateTicketStatus';
@@ -61,16 +55,10 @@ const TicketComponent = ({ ticket }) => {
   // Safe value matching for dropdown option selected state
   const currentStatus = String(ticket.status || '').toLowerCase().replace(/[-]/g, '_');
 
->>>>>>> feature/day-6
   return (
     <div className="ticket-card">
       <div className="ticket-meta">
         <span className="ticket-id">{ticket.id}</span>
-<<<<<<< HEAD
-        <span className={`priority-badge priority-${ticket.priority}`}>
-          {ticket.priority}
-        </span>
-=======
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <span className={`priority-badge priority-${ticket.priority}`}>
             {ticket.priority}
@@ -88,21 +76,11 @@ const TicketComponent = ({ ticket }) => {
             🗑️
           </button>
         </div>
->>>>>>> feature/day-6
       </div>
 
       <h4 className="ticket-title">{ticket.title}</h4>
       <p className="ticket-desc">{ticket.description}</p>
 
-<<<<<<< HEAD
-      {ticket.tags && (
-        <div className="ticket-tags">
-          {ticket.tags.map((tag) => (
-            <span key={tag} className="tag-pill">#{tag}</span>
-          ))}
-        </div>
-      )}
-=======
       <div className="ticket-tags">
         {ticket.tags?.map((tag, idx) => (
           <span key={idx} className="tag-pill">
@@ -110,27 +88,19 @@ const TicketComponent = ({ ticket }) => {
           </span>
         ))}
       </div>
->>>>>>> feature/day-6
 
       <div className="ticket-footer">
         <div className="ticket-assignee">
           <img
-<<<<<<< HEAD
-            src={ticket.assignee?.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100"}
-            alt="Assignee"
-=======
             src={
               ticket.assignee?.avatar ||
               'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'
             }
             alt={ticket.assignee?.name}
->>>>>>> feature/day-6
             className="assignee-avatar"
           />
-          <span className="assignee-name">{ticket.assignee?.name || 'Unassigned'}</span>
+          <span className="assignee-name">{ticket.assignee?.name}</span>
         </div>
-<<<<<<< HEAD
-=======
 
         {/* Optimistic Status Dropdown */}
         <select
@@ -142,7 +112,6 @@ const TicketComponent = ({ ticket }) => {
           <option value="in_progress">In Progress</option>
           <option value="done">Done</option>
         </select>
->>>>>>> feature/day-6
       </div>
     </div>
   );

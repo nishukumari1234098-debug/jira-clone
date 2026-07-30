@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-const BASE_URL = 'http://localhost:3000/tickets';
-=======
-const BASE_URL = "https://jira-backend.onrender.com/tickets";
->>>>>>> feature/day-6
+const BASE_URL = "https://jira-clone-backend-nbm9.onrender.com/tickets";
 
 export const getTickets = async () => {
   const response = await fetch(BASE_URL);
