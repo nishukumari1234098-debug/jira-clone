@@ -19,7 +19,7 @@
       "id": "JIRA-103",
       "title": "Optimistic UI Update Engine",
       "description": "Sync React Query onMutate handler with JSON Server API for instant feedback.",
-      "status": "done",
+      "status": "in_progress",
       "priority": "medium",
       "tags": [
         "TanStack",
@@ -34,7 +34,7 @@
       "id": "JIRA-104",
       "title": "Stripe Webhook Payment Listener",
       "description": "Verify webhook signature and update user subscription tier in database.",
-      "status": "done",
+      "status": "todo",
       "priority": "low",
       "tags": [
         "Backend",
@@ -47,14 +47,14 @@
     },
     {
       "id": "JIRA-789",
-      "title": "Implemnt WebHook Handler",
-      "description": "ctsgdvn dswinds dwukds ieuehfnd unIH QUHHJ uuhuus sxzmdwo jwphss spius dsuids ",
-      "status": "in_progress",
+      "title": "Implement WebHook Handler",
+      "description": "Handle webhook verification, signature checks, and event dispatching.",
+      "status": "done",
       "priority": "high",
       "tags": [
         "Auth",
         "Security",
-        "Fronted"
+        "Frontend"
       ],
       "assignee": {
         "name": "Aarav Sharma",
@@ -63,14 +63,14 @@
     },
     {
       "id": "JIRA-634",
-      "title": "sdfg zxcvb dfgv frctty cgytvcty cfvuyfyu dctuyc yfvuj cyhuc yhfv nh ",
-      "description": "xyudtfcuy gtfcynh ccuyc hgxgtc htxyc uycdyuv yfccyfvjv fyifuy guvf dcyitgyuhn vfnjuicuhvhy cyu",
-      "status": "todo",
+      "title": "Fix Authentication Flow UI Bug",
+      "description": "Resolve token refresh loop and component state reset during redirect.",
+      "status": "done",
       "priority": "medium",
       "tags": [
         "Auth",
         "Security",
-        "Fronted"
+        "Frontend"
       ],
       "assignee": {
         "name": "Priya Verma",
