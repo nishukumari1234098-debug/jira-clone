@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:3000/tickets";
+const BASE_URL = "https://jira-clone-3.onrender.com/tickets";
 
 export const getTickets = async () => {
   const response = await fetch(BASE_URL);
@@ -9,7 +9,6 @@ export const getTickets = async () => {
 
   return await response.json();
 };
-
 
 export const updateTicketStatus = async (id, status) => {
   const response = await fetch(`${BASE_URL}/${id}`, {
