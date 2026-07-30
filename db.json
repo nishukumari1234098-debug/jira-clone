@@ -19,7 +19,7 @@
       "id": "JIRA-103",
       "title": "Optimistic UI Update Engine",
       "description": "Sync React Query onMutate handler with JSON Server API for instant feedback.",
-      "status": "done",
+      "status": "in_progress",
       "priority": "medium",
       "tags": [
         "TanStack",
@@ -65,7 +65,7 @@
       "id": "JIRA-634",
       "title": "Fix Authentication Flow UI Bug",
       "description": "Resolve token refresh loop and component state reset during redirect.",
-      "status": "in_progress",
+      "status": "done",
       "priority": "medium",
       "tags": [
         "Auth",

@@ -1,4 +1,4 @@
-const BASE_URL = 'http://localhost:5000/tickets';
+const BASE_URL = "https://jira-backend.onrender.com/tickets";
 
 export const getTickets = async () => {
   const response = await fetch(BASE_URL);
